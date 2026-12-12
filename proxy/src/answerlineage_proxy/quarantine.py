@@ -122,9 +122,9 @@ _PATH: Final = b"/api/v1/quarantine"
 _VERSION: Final = re.compile(r"[0-9a-f]{64}")
 _INCIDENT_ID: Final = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 _MODE: Final = re.compile(r"[a-z][a-z_]{0,31}")
-# Une heure RFC 3339 en UTC, telle que l'API l'écrit : à la seconde, ou à la microseconde.
+# RFC 3339 limite l'heure à 23. Certains parseurs ISO 8601 reportent 24:00 au lendemain.
 _INSTANT: Final = re.compile(
-    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z"
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z"
 )
 # Les champs de la zone, présents ensemble quand les workers l'ont calculée, absents sinon.
 _ZONE: Final = ("derived", "derived_truncated", "zone_computed_at")
