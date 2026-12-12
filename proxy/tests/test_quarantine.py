@@ -278,6 +278,7 @@ def test_a_response_gives_each_quarantine_its_zone_once_the_api_has_computed_it(
 @pytest.mark.parametrize(
     ("written", "read"),
     [
+        ("2026-11-17T00:00:00Z", datetime(2026, 11, 17, tzinfo=UTC)),
         ("2026-11-16T09:00:01Z", datetime(2026, 11, 16, 9, 0, 1, tzinfo=UTC)),
         ("2026-11-16T09:00:01.5Z", datetime(2026, 11, 16, 9, 0, 1, 500000, tzinfo=UTC)),
         ("2028-02-29T23:59:59.000001Z", datetime(2028, 2, 29, 23, 59, 59, 1, tzinfo=UTC)),
@@ -301,6 +302,7 @@ def test_the_time_of_a_zone_is_read_as_the_api_writes_it(written: str, read: dat
         "2026-13-16T08:55:01Z",
         "2026-02-30T08:55:01Z",
         "2026-11-16T24:00:00Z",
+        "9999-12-31T24:00:00Z",
         "0000-01-01T00:00:00Z",
         # Des chiffres pleine chasse, que « \d » admettrait.
         "".join(chr(0xFF10 + int(digit)) for digit in "2026") + "-11-16T08:55:01Z",
@@ -377,6 +379,10 @@ HOSTILE: dict[str, tuple[bytes, str]] = {
     ),
     "activation-impossible": (
         body(document({**scope(), "activated_at": "2026-02-30T08:55:01Z"})),
+        "invalid_activation",
+    ),
+    "activation-heure-24": (
+        body(document({**scope(), "activated_at": "2026-11-16T24:00:00.000000Z"})),
         "invalid_activation",
     ),
     "activation-en-nombre": (
